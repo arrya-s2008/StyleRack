@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleRack — Online Clothing Store (Women, Men &amp; Kids)</title>
+  <meta
+    name="description"
+    content="Shop Women, Men, and Kids clothing at StyleRack. Dresses, Sarees, Kurtis, Shirts, Jeans, Hoodies &amp; Kidswear with real-time cart totals."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Flipkart-Exact Sticky Blue Header -->
+  <header class="fk-header" id="navbar">
+    <div class="container fk-header-inner">
+      <a href="#home" class="fk-brand" data-nav="home" aria-label="StyleRack Home">
+        <div class="fk-brand-main">Style<span>Rack</span></div>
+        <div class="fk-brand-sub">Explore <em>Plus</em> &#10022;</div>
+      </a>
+
+      <!-- Wide White Search Bar with Live Suggestions -->
+      <div class="fk-search-wrap">
+        <div class="fk-search-box">
+          <input
+            type="search"
+            id="globalSearchInput"
+            placeholder="Search dresses, sarees, kurtis, kids dress, men shirts, colour..."
+            aria-label="Search clothing products"
+            autocomplete="off"
+          />
+          <button type="button" class="fk-search-btn" id="searchSubmitBtn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2" />
+              <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="fk-search-suggestions" id="searchSuggestionsBox" hidden></div>
+      </div>
+
+      <!-- Clean Right Header Actions (with Personal Assistant & Restock Alert) -->
+      <div class="fk-header-actions">
+        <button type="button" class="fk-header-btn" id="openAssistantBtn" aria-label="Open Personal Assistant" title="StyleRack Personal Assistant">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 0 0-7 7v4l-1.5 2.5h17L19 14v-4a7 7 0 0 0-7-7z" stroke="currentColor" stroke-width="1.8" opacity="0.25"/><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Assistant</span>
+        </button>
+
+        <button type="button" class="fk-header-btn" id="openRestockDrawerBtn" aria-label="Open Restock Alerts" title="Restock Alerts">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Restock</span>
+          <span class="fk-badge" id="restockCountBadge">0</span>
+        </button>
+
+        <button type="button" class="fk-header-btn" id="openWishlistDrawerBtn" aria-label="Open Wishlist">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9z" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Wishlist</span>
+          <span class="fk-badge" id="wishlistCountBadge">0</span>
+        </button>
+
+        <button type="button" class="fk-header-btn" id="themeToggleBtn" aria-label="Toggle Dark or Light Theme" title="Dark / Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+
+        <button type="button" class="fk-header-btn fk-cart-btn" id="openCartDrawerBtn" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 7h12l1 13H5L6 7z" stroke="currentColor" stroke-width="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Cart</span>
+          <span class="fk-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flipkart Top Category Strip (Women, Men, Kids & Clothing Only) -->
+  <nav class="fk-cat-strip" aria-label="Clothing categories">
+    <div class="container fk-cat-strip-inner">
+      <button type="button" class="fk-cat-tile active" data-cat-action="home">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=200&q=80" alt="Home" />
+        <span>Home</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="gender:Women">
+        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=200&q=80" alt="Women Clothing" />
+        <span>Women</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="gender:Men">
+        <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=200&q=80" alt="Men Clothing" />
+        <span>Men</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="gender:Kids">
+        <img src="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=200&q=80" alt="Kids Clothing" />
+        <span>Kids</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="dresses">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=200&q=80" alt="Dresses" />
+        <span>All Dresses</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="ethnic">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=200&q=80" alt="Ethnic Wear" />
+        <span>Ethnic Wear</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="kids-dresses">
+        <img src="https://images.pexels.com/photos/7411130/pexels-photo-7411130.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Kids Ethnic and Frocks" />
+        <span>Kids Dresses</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="category:School Uniform">
+        <img src="https://images.pexels.com/photos/35745616/pexels-photo-35745616.jpeg?auto=compress&cs=tinysrgb&w=200" alt="School Uniform" />
+        <span>School Uniform</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="price:under-500">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=200&q=80" alt="Below ₹500" />
+        <span>Under ₹499</span>
+      </button>
+      <button type="button" class="fk-cat-tile" data-cat-action="price:under-1000">
+        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=200&q=80" alt="Below ₹999" />
+        <span>Under ₹999</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         VIEW 1: FLIPKART HOME STOREFRONT (Women, Men, Kids Clothing Shelves)
+         ==================================================================== -->
+    <div class="page-view" data-page="home">
+      <!-- Interactive Banner Carousel -->
+      <section class="container fk-banner-section">
+        <div class="fk-carousel">
+          <button type="button" class="fk-carousel-arrow prev" id="heroPrevBtn" aria-label="Previous slide">&#8249;</button>
+          <button type="button" class="fk-carousel-arrow next" id="heroNextBtn" aria-label="Next slide">&#8250;</button>
+
+          <div class="fk-carousel-track" id="heroCarouselTrack">
+            <div class="fk-slide slide-blue">
+              <div class="fk-slide-text">
+                <span class="fk-slide-tag">BIG FASHION DAYS · WOMEN, MEN &amp; KIDS</span>
+                <h1>StyleRack Clothing Store</h1>
+                <p>Flat 30–50% Off on Dresses, Ethnic Sarees, Kurtis, Formal Shirts, Denim &amp; Kidswear. Free Delivery above ₹999.</p>
+                <div class="fk-slide-actions">
+                  <button type="button" class="btn btn-amber" data-cat-action="dresses">Shop All Dresses</button>
+                  <button type="button" class="btn btn-white" data-cat-action="all">Explore All Clothing</button>
+                </div>
+              </div>
+              <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Fashion clothing rack" />
+            </div>
+
+            <div class="fk-slide slide-rose">
+              <div class="fk-slide-text">
+                <span class="fk-slide-tag">140+ DRESS STYLES · WOMEN &amp; KIDS</span>
+                <h2>The Complete Dress Collection</h2>
+                <p>Wrap, Satin Slip, Party Gowns, Festive Anarkalis &amp; Kids Frocks. Hover any card to zoom &amp; preview sizes.</p>
+                <div class="fk-slide-actions">
+                  <button type="button" class="btn btn-amber" data-cat-action="dresses">Shop 140+ Dresses</button>
+                  <button type="button" class="btn btn-white" data-cat-action="ethnic">Shop Ethnic Wear</button>
+                </div>
+              </div>
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" alt="Women's satin slip dress" />
+            </div>
+
+            <div class="fk-slide slide-teal">
+              <div class="fk-slide-text">
+                <span class="fk-slide-tag">MEN &amp; KIDS WARDROBE ESSENTIALS</span>
+                <h2>Men&rsquo;s Tailoring &amp; Kids&rsquo; Ethnic Dresses</h2>
+                <p>Supima tees under ₹499, blazers, ethnic kurtas, kids party frocks &amp; organic cotton kidswear.</p>
+                <div class="fk-slide-actions">
+                  <button type="button" class="btn btn-amber" data-cat-action="gender:Men">Shop Men</button>
+                  <button type="button" class="btn btn-white" data-cat-action="kids-dresses">Shop Kids Dresses</button>
+                </div>
+              </div>
+              <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=900&q=80" alt="Men's tailored blazer" />
+            </div>
+          </div>
+
+          <div class="fk-carousel-dots" id="heroCarouselDots">
+            <button type="button" class="active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deals of the Day Shelf -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2>Deals of the Day</h2>
+              <span class="fk-timer" id="dealCountdownClock">04h : 29m : 59s Left</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" data-cat-action="price:under-500">VIEW ALL</button>
+          </div>
+          <div class="fk-horizontal-grid" id="homeDealsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 0: ALL DRESSES IN ONE SECTION -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeDressesHeading">Dresses Collection</h2>
+              <span class="fk-shelf-sub">Wrap, Satin Slip, Boho Sundress, Cocktail Gown, Ethnic Anarkali &amp; Kids Frocks</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllDressesBtn" data-cat-action="dresses">VIEW ALL DRESSES</button>
+          </div>
+          <div class="fk-product-grid" id="homeDressesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 1: WOMEN CLOTHING -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeWomenHeading">Women&rsquo;s Clothing</h2>
+              <span class="fk-shelf-sub">Dresses, Sarees, Kurtis, Ethnic Sets, Skirts, Tops, Jeans &amp; Blazers</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllWomenBtn" data-cat-action="gender:Women">VIEW ALL</button>
+          </div>
+          <div class="fk-product-grid" id="homeWomenGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: MEN CLOTHING -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeMenHeading">Men&rsquo;s Clothing</h2>
+              <span class="fk-shelf-sub">Shirts, T-Shirts, Jeans, Chinos, Hoodies, Jackets &amp; Ethnic Kurtas</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllMenBtn" data-cat-action="gender:Men">VIEW ALL</button>
+          </div>
+          <div class="fk-product-grid" id="homeMenGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: KIDS CLOTHING -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeKidsHeading">Kids&rsquo; Clothing &amp; Child Dresses</h2>
+              <span class="fk-shelf-sub">Girls Dresses, Party Frocks, Kids Ethnic Wear, Boys Shirts, School &amp; Baby Rompers</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllKidsBtn" data-cat-action="gender:Kids">VIEW ALL</button>
+          </div>
+          <div class="fk-product-grid" id="homeKidsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: ETHNIC WEAR (WOMEN, MEN & KIDS) -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeEthnicHeading">Ethnic &amp; Traditional Wear</h2>
+              <span class="fk-shelf-sub">Banarasi Sarees, Bridal Lehengas, Anarkali Dresses, Men Kurtas &amp; Kids Ethnic Sets</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllEthnicBtn" data-cat-action="ethnic">VIEW ALL ETHNIC</button>
+          </div>
+          <div class="fk-product-grid" id="homeEthnicGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 5: KIDS ETHNIC WEAR & GIRLS PARTY FROCKS -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeKidsEthnicHeading">Child Ethnic Wear &amp; Kids Dresses</h2>
+              <span class="fk-shelf-sub">Girls Traditional Silk Lehengas, Festive Anarkalis, Party Twirl Frocks &amp; Floral Dresses</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllKidsEthnicBtn" data-cat-action="kids-dresses">VIEW ALL KIDS DRESSES</button>
+          </div>
+          <div class="fk-product-grid" id="homeKidsEthnicGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 6: SCHOOL UNIFORMS ONLY -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-shelf-card">
+          <div class="fk-shelf-header">
+            <div class="fk-shelf-title-group">
+              <h2 id="homeSchoolHeading">School Uniforms</h2>
+              <span class="fk-shelf-sub">Pleated Skirts &amp; Tie Sets, Academy Blazers, Pinafores &amp; Formal School Uniforms</span>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="homeViewAllSchoolBtn" data-cat-action="category:School Uniform">VIEW ALL UNIFORMS</button>
+          </div>
+          <div class="fk-product-grid" id="homeSchoolGrid"></div>
+        </div>
+      </section>
+
+      <!-- Flipkart Price Offer Tiles -->
+      <section class="container fk-shelf-wrap">
+        <div class="fk-budget-row">
+          <button type="button" class="fk-budget-card" data-cat-action="price:under-500">
+            <span>Budget Clothing</span>
+            <strong>Under ₹499</strong>
+            <small>Tees, Tops, Kurtis, Dresses &amp; Kids</small>
+          </button>
+          <button type="button" class="fk-budget-card" data-cat-action="price:under-1000">
+            <span>Best Sellers</span>
+            <strong>Under ₹999</strong>
+            <small>Sundresses, Shirts, Hoodies &amp; Frocks</small>
+          </button>
+          <button type="button" class="fk-budget-card" data-cat-action="discount:40">
+            <span>Mega Savings</span>
+            <strong>40%+ Off Store</strong>
+            <small>Top-rated fashion markdowns</small>
+          </button>
+          <button type="button" class="fk-budget-card" data-cat-action="dresses">
+            <span>Dress Gallery</span>
+            <strong>140+ Dresses</strong>
+            <small>Western, Ethnic &amp; Kids Frocks</small>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 2: FLIPKART 2-COLUMN CLOTHING CATALOG (Sidebar Filters + Grid)
+         ==================================================================== -->
+    <div class="page-view" data-page="catalog" hidden>
+      <div class="container fk-catalog-shell">
+        <!-- Left Flipkart Filter Sidebar -->
+        <aside class="fk-filter-sidebar" id="fkFilterSidebar" aria-label="Clothing filters">
+          <div class="fk-filter-head">
+            <h2>Filters</h2>
+            <button type="button" class="fk-clear-link" id="clearAllFiltersBtn">CLEAR ALL</button>
+          </div>
+
+          <div class="fk-active-tags" id="activeFilterTagsBar"></div>
+
+          <details class="fk-filter-group" open>
+            <summary>Section (Women / Men / Kids)</summary>
+            <div class="fk-filter-body" id="filterGenderGroup"></div>
+          </details>
+
+          <details class="fk-filter-group" open>
+            <summary>Price</summary>
+            <div class="fk-filter-body">
+              <label class="fk-radio"><input type="radio" name="pricePreset" value="all" checked /> All Prices</label>
+              <label class="fk-radio"><input type="radio" name="pricePreset" value="under-500" /> Under ₹500</label>
+              <label class="fk-radio"><input type="radio" name="pricePreset" value="under-1000" /> Under ₹1,000</label>
+              <label class="fk-radio"><input type="radio" name="pricePreset" value="1000-2499" /> ₹1,000 – ₹2,499</label>
+              <label class="fk-radio"><input type="radio" name="pricePreset" value="2500-plus" /> ₹2,500 &amp; Above</label>
+            </div>
+          </details>
+
+          <details class="fk-filter-group" open>
+            <summary>Clothing Category</summary>
+            <div class="fk-filter-body" id="filterCategoryGroup"></div>
+          </details>
+
+          <details class="fk-filter-group" open>
+            <summary>Colour</summary>
+            <div class="fk-filter-body fk-color-grid" id="filterColorGroup"></div>
+          </details>
+
+          <details class="fk-filter-group" open>
+            <summary>Brand</summary>
+            <div class="fk-filter-body" id="filterBrandGroup"></div>
+          </details>
+
+          <details class="fk-filter-group">
+            <summary>Size</summary>
+            <div class="fk-filter-body" id="filterSizeGroup"></div>
+          </details>
+
+          <details class="fk-filter-group" open>
+            <summary>Customer Ratings &amp; Discount</summary>
+            <div class="fk-filter-body">
+              <label class="fk-select-wrap">
+                <span>Minimum Rating</span>
+                <select id="filterRatingSelect">
+                  <option value="0">All Ratings</option>
+                  <option value="4.5">4.5★ &amp; above</option>
+                  <option value="4.8">4.8★ &amp; above</option>
+                </select>
+              </label>
+              <label class="fk-select-wrap">
+                <span>Discount</span>
+                <select id="filterDiscountSelect">
+                  <option value="0">Any Discount</option>
+                  <option value="30">30% or more</option>
+                  <option value="40">40% or more</option>
+                </select>
+              </label>
+            </div>
+          </details>
+        </aside>
+
+        <!-- Right Flipkart Product Listing Panel -->
+        <section class="fk-catalog-main">
+          <div class="fk-listing-header">
+            <div class="fk-breadcrumb">
+              <button type="button" data-cat-action="home">Home</button> &rsaquo;
+              <span>Clothing</span> &rsaquo;
+              <strong id="catalogSectionTitle">All Clothing</strong>
+            </div>
+
+            <div class="fk-listing-title-row">
+              <div>
+                <h1 id="catalogHeading">All Clothing</h1>
+                <span class="fk-result-count" id="liveProductCount" aria-live="polite">(Showing 38 products)</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobileFilterToggleBtn">Filters</button>
+            </div>
+
+            <!-- Flipkart Underlined Sort Tabs -->
+            <div class="fk-sort-bar" role="tablist" aria-label="Sort products">
+              <span class="fk-sort-label">Sort By</span>
+              <button type="button" class="fk-sort-tab active" data-sort="popular">Popularity</button>
+              <button type="button" class="fk-sort-tab" data-sort="price-asc">Price -- Low to High</button>
+              <button type="button" class="fk-sort-tab" data-sort="price-desc">Price -- High to Low</button>
+              <button type="button" class="fk-sort-tab" data-sort="newest">Newest First</button>
+              <button type="button" class="fk-sort-tab" data-sort="rating-desc">Rating</button>
+              <button type="button" class="fk-sort-tab" data-sort="discount-desc">Discount</button>
+              <button type="button" class="fk-sort-tab" data-sort="brand-asc">Brand (A-Z)</button>
+              <button type="button" class="fk-sort-tab" data-sort="brand-desc">Brand (Z-A)</button>
+              <button type="button" class="fk-sort-tab" data-sort="color-asc">Colour</button>
+            </div>
+          </div>
+
+          <!-- Semantic <figure> + <figcaption> Product Grid -->
+          <div class="fk-product-grid" id="catalogProductGrid" aria-live="polite"></div>
+
+          <!-- Flipkart-Style Pagination Bar -->
+          <div class="fk-pagination" id="catalogPagination"></div>
+
+          <div class="empty-state-box" id="catalogEmptyState" hidden>
+            <h3>Sorry, no matching clothes found!</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:8px 0 14px;">Please check the spelling or clear some filters.</p>
+            <button type="button" class="btn btn-blue btn-sm" id="emptyResetFiltersBtn">Reset All Filters</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Flipkart-Style Dark Navy Footer -->
+  <footer class="fk-footer">
+    <div class="container fk-footer-grid">
+      <div>
+        <h4>CLOTHING SECTIONS</h4>
+        <ul>
+          <li><button type="button" data-cat-action="gender:Women">Women&rsquo;s Clothing</button></li>
+          <li><button type="button" data-cat-action="gender:Men">Men&rsquo;s Clothing</button></li>
+          <li><button type="button" data-cat-action="gender:Kids">Kids&rsquo; Clothing</button></li>
+          <li><button type="button" data-cat-action="dresses">All Dresses Store</button></li>
+          <li><button type="button" data-cat-action="category:School Uniform">School Uniforms</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>BUDGET &amp; OFFERS</h4>
+        <ul>
+          <li><button type="button" data-cat-action="price:under-500">Under ₹499 Store</button></li>
+          <li><button type="button" data-cat-action="price:under-1000">Under ₹999 Store</button></li>
+          <li><button type="button" data-cat-action="discount:40">40%+ Off Clothing</button></li>
+          <li><button type="button" data-cat-action="ethnic">Sarees &amp; Kurtis</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>HELP &amp; POLICY</h4>
+        <ul>
+          <li><span>Free Delivery above ₹999</span></li>
+          <li><span>10 Days Return &amp; Exchange</span></li>
+          <li><span>Coupon Code: <strong>STYLE10</strong> (10% Off)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>STYLERACK NEWSLETTER</h4>
+        <form id="footerNewsletterForm" class="fk-newsletter-form" novalidate>
+          <input type="email" id="footerNewsletterEmail" placeholder="Enter your email" aria-label="Newsletter email" required />
+          <button type="submit" class="btn btn-amber btn-sm">Subscribe</button>
+        </form>
+        <p id="footerNewsletterMsg" style="font-size:0.78rem;margin-top:6px;"></p>
+      </div>
+    </div>
+    <div class="container fk-footer-bottom">
+      <span>&copy; 2026 StyleRack Online Clothing Showcase · Women, Men &amp; Kids</span>
+      <span>Built with Semantic HTML5 (&lt;figure&gt;/&lt;figcaption&gt;), CSS3 &amp; Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- Flipkart-Style Slide-in Cart Drawer -->
+  <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>My Cart <small id="cartDrawerCount">(0)</small></h2>
+      <button type="button" class="close-x-btn" data-close-drawer aria-label="Close cart">&times;</button>
+    </div>
+    <div class="shipping-meter">
+      <div id="cartShippingMsg">Add <strong>₹999</strong> more for <strong>FREE Delivery</strong></div>
+      <div class="shipping-track"><div class="shipping-fill" id="cartShippingFill"></div></div>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer" id="cartSummaryFooter">
+      <form id="cartCouponForm" style="display:flex;gap:8px;margin-bottom:4px;">
+        <input type="text" id="cartCouponInput" placeholder="Apply coupon (STYLE10)" aria-label="Promo code" style="flex:1;padding:8px 10px;border:1px solid var(--border-color);border-radius:3px;background:var(--bg-surface);" />
+        <button type="submit" class="btn btn-blue btn-sm">Apply</button>
+      </form>
+      <p id="cartCouponFeedback" style="font-size:0.74rem;min-height:16px;margin-bottom:8px;"></p>
+
+      <div class="fk-price-details">
+        <div class="fk-price-title">PRICE DETAILS</div>
+        <div class="fk-price-row"><span id="cartPriceLabel">Price (0 items)</span><span id="cartMrpVal">₹0</span></div>
+        <div class="fk-price-row green"><span>Discount</span><span id="cartSavingsVal">-₹0</span></div>
+        <div class="fk-price-row green" id="cartCouponRow" hidden><span>Coupon (STYLE10)</span><span id="cartCouponVal">-₹0</span></div>
+        <div class="fk-price-row"><span>Delivery Charges</span><span id="cartDeliveryVal">FREE</span></div>
+        <div class="fk-price-total"><span>Total Amount</span><span id="cartGrandTotalVal">₹0</span></div>
+        <div class="fk-save-banner" id="cartTotalSaveBanner">You will save ₹0 on this order</div>
+      </div>
+
+      <button type="button" class="btn btn-orange btn-full" id="cartCheckoutBtn">PLACE ORDER</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-label="My Wishlist" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>My Wishlist <small id="wishlistDrawerCount">(0)</small></h2>
+      <button type="button" class="close-x-btn" data-close-drawer aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Restock Alerts Drawer -->
+  <aside class="side-drawer" id="restockDrawer" role="dialog" aria-modal="true" aria-label="Restock Alerts" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Restock Alerts <small id="restockDrawerCount">(0)</small></h2>
+      <button type="button" class="close-x-btn" data-close-drawer aria-label="Close restock alerts">&times;</button>
+    </div>
+    <div class="drawer-body" id="restockItemsContainer"></div>
+  </aside>
+
+  <!-- Simple Flipkart Product Detail Modal -->
+  <div class="modal-overlay" id="productDetailModal" role="dialog" aria-modal="true" aria-label="Product Details" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="close-x-btn modal-close-btn" data-close-modal="productDetailModal" aria-label="Close product details">&times;</button>
+      <div id="productDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Working Floating Personal Assistant -->
+  <button type="button" class="pa-floating-btn" id="paFloatingBtn" aria-label="Open StyleRack Personal Assistant" title="Personal Fashion Assistant">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>Personal Assistant</span>
+  </button>
+
+  <section class="pa-panel" id="assistantPanel" role="dialog" aria-label="StyleRack Personal Assistant" hidden>
+    <div class="pa-header">
+      <div>
+        <strong>StyleRack Personal Assistant</strong>
+        <small>Smart Finder · Brand Sort · Cart · Restock Alerts</small>
+      </div>
+      <button type="button" class="close-x-btn" id="paCloseBtn" aria-label="Close Personal Assistant">&times;</button>
+    </div>
+    <div class="pa-quick-chips" id="paQuickChips"></div>
+    <div class="pa-messages" id="paMessagesList">
+      <div class="pa-msg pa-msg-bot">
+        <div class="pa-bubble">
+          <div class="pa-ai-title">StyleRack AI Personal Assistant</div>
+          Ask me anything about <strong>dresses, styling, ethnic wear, fabrics, wash care, sizes, brand comparisons, coupon math</strong>, or <strong>Restock Alerts</strong>!
+        </div>
+      </div>
+    </div>
+    <form class="pa-form" id="paForm">
+      <input type="text" id="paInput" placeholder="Ask Assistant: Zara dresses, kids uniform, restock..." aria-label="Ask personal assistant" autocomplete="off" />
+      <button type="submit" class="btn btn-blue btn-sm">Ask</button>
+    </form>
+  </section>
+
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="filters.js"></script>
+  <script src="cart.js"></script>
+  <script src="wishlist.js"></script>
+  <script src="restock.js"></script>
+  <script src="fabric-preview.js"></script>
+  <script src="model3d.js"></script>
+  <script src="assistant.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
